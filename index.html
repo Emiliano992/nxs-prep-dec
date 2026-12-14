@@ -128,6 +128,13 @@
     .input-matte:focus { outline: none; border-color: var(--lime); }
     .card-link { cursor: pointer; transition: color 100ms ease; }
     .card-link:hover { color: var(--lime); }
+    .card-mention {
+      color: #eef7df;
+      border-bottom: 1px dotted rgba(140, 198, 63, 0.55);
+      cursor: pointer;
+      transition: color 100ms ease, border-color 100ms ease;
+    }
+    .card-mention:hover { color: var(--lime); border-bottom-color: var(--lime); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -261,7 +268,7 @@
         <button type="button" data-tab="guide" class="tab-btn">Deck Guide</button>
         <button type="button" data-tab="lists" class="tab-btn">2-Week Lists <span class="text-xs text-[#6b7280] ml-1 mono">19</span></button>
         <button type="button" data-tab="db" class="tab-btn">Sideboard &amp; Card DB <span class="text-xs text-[#6b7280] ml-1 mono" id="db-count-badge">108</span></button>
-        <button type="button" data-tab="matchups" class="tab-btn">Matchup In/Out <span class="text-xs text-[#6b7280] ml-1 mono">10</span></button>
+        <button type="button" data-tab="matchups" class="tab-btn">Matchup In/Out <span class="text-xs text-[#6b7280] ml-1 mono">11</span></button>
       </nav>
     </div>
   </header>
@@ -1044,7 +1051,7 @@
     // 2. TOP 20 STACK-RANKED SIDEBOARD CARDS FOR PQ MILTON KEYNES
     // =========================================================================
     const TOP20_SIDEBOARD = [
-      { rank: 1, tier: "S", name: "Eager Escort Fighter", copies: "3× (Lock)", adopt: "94% SB · 4/4 Winners", targets: "Bossk Red · Mace Blue · Boba Blue · Krennic", why: "The single most irreplaceable sideboard card in Hemlock Data Vault. Because your 60-card mainboard plays zero cheap ships, Eager Escort's 3-cost 4/1 Ambush instantly kills IG-2000, Victor Squadron, Bo-Katan, Resupply Carrier, and Boba flyers on Turn 2–3 — AND it's a Vehicle so Salvage can even buy it back in a pinch." },
+      { rank: 1, tier: "S", name: "Eager Escort Fighter", copies: "3× (Lock)", adopt: "94% SB · 4/4 Winners", targets: "Space-Heavy Only: Bossk Red · Boba Blue · Luke DV", why: "Essential anti-Space insurance because your 60-card mainboard plays zero cheap ships. Eager Escort's 3-cost 4/1 Ambush instantly punishes IG-2000, Victor Squadron, Boba's 18-ship blitz, and Luke's X-Wings — but keep it IN the sideboard against ground/long decks so you never weaken your late-game haymakers." },
       { rank: 2, tier: "S", name: "The Tree Remembers", copies: "2–3× (Lock)", adopt: "65% SB · 3/4 Winners", targets: "Mace Blue · Bossk Red · Hemlock Red · Mace Red", why: "Does double duty in the UK meta: unconditionally deletes every 1–3 cost Shielded/utility nightmare (Gungi, Yaddle, Yord, Obi-Wan, BT-1, HK-47, Nuvo Vindi) right through Shields, AND strips abilities off giant bombs (Devastator, Mace Windu, Ninth Sister, Snoke) for a full phase." },
       { rank: 3, tier: "S", name: "Salvage", copies: "2× (Lock)", adopt: "65% SB · 2/4 Winners", targets: "Hemlock Red · Krennic Blue · Mirror · Luke DV", why: "Zero-cost card advantage that breaks every long attrition matchup in Milton Keynes. Rebuys Annihilator, Lawbringer, Cantwell, and Trask Walker (which has the Vehicle trait!) straight out of discard, forcing Hemlock Red and Krennic Blue to answer your best capships twice." },
       { rank: 4, tier: "S", name: "Hyperspace Disaster", copies: "1× SB (3rd)", adopt: "76% SB · 3/4 Winners", targets: "Bossk Red · Boba Blue · Krennic Blue · Hemlock Red", why: "Completing your 3rd copy post-board gives you reliable Turn-7 space resets against 18-ship Boba Blue, Bossk Red's Victor Squadron/Justifier swarms, and Krennic/Hemlock Red's Devastator + Annihilator boards." },
@@ -1132,11 +1139,11 @@
     ];
 
     const SB_TAGS = {
-      "Eager Escort Fighter": "Bossk Red · Mace Blue · Boba · Krennic",
-      "The Tree Remembers": "Mace Blue · Bossk Red · Hemlock Red",
+      "Eager Escort Fighter": "Space-Heavy Only · Bossk Red · Boba · Luke DV",
+      "The Tree Remembers": "Mace Blue · Bossk Red · Sidious Cmd · Mace Red",
       "Salvage": "Hemlock Red · Krennic Blue · Mirror",
       "Hyperspace Disaster": "Bossk Red · Boba · Krennic · Hemlock Red",
-      "Condemn": "Hemlock Red · Mace Blue · Bossk · Mace Red",
+      "Condemn": "Hemlock Red · Mace Blue · Sidious Cmd · Mace Red",
       "Annihilator, Tagge's Flagship": "Hemlock Red · Krennic Blue · Mirror · Luke",
       "Taramyn Barcona, Eyes Front!": "Krennic Blue (Credit sniper!)",
       "Ryder Azadi, Restored Governor": "Hemlock Red · Krennic Blue",
@@ -1232,23 +1239,23 @@
       },
       {
         id: "mace-blue", tier: "uk", name: "Mace Windu – Blue", subtitle: "Mace Windu · Kachirho",
-        wr2w: "55%", rec2w: "9-7-3", wrFull: "61% (32+p)", ukShare: "11% (#2 UK · 2nd Southampton, 7th Liverpool)", verdict: "Favored — Respect Air Pivot",
+        wr2w: "55%", rec2w: "9-7-3", wrFull: "61% (32+p)", ukShare: "11% (#2 UK · 2nd Southampton, 7th Liverpool)", verdict: "Favored — Keep Late-Game Sweepers",
         tone: "good",
-        role: "Midrange Control (Strip Shields → Sweep Air → Out-Scale)",
-        threats: ["Shield/Sentinel Wall: Gungi, Yaddle, Yord Fandar, Obi-Wan Kenobi, The Mandalorian", "Pump & Advantage: Overgrowth (3×), Bestial Bond (3×), Luminara Unduli, Padmé", "Space Pivot: Bo-Katan Kryze (3×), Blue Leader, Red Leader, Home One"],
-        out: [["Direct Hit", 2], ["Owen Lars, Devoted Uncle", 2], ["Imperial Door Technician", 1], ["Single Reactor Ignition", 1]],
-        inCards: [["Eager Escort Fighter", 3], ["The Tree Remembers", 2], ["Condemn", 1]],
+        role: "Midrange Control (Strip Shields → Sweep Ground → Out-Scale)",
+        threats: ["Shield/Sentinel Wall: Gungi, Yaddle, Yord Fandar, Obi-Wan Kenobi, The Mandalorian", "Pump & Advantage: Overgrowth (3×), Bestial Bond (3×), Luminara Unduli, Padmé", "Light Space Pivot: Bo-Katan Kryze (3×), Blue Leader, Red Leader, Home One"],
+        out: [["Direct Hit", 2], ["Hyperspace Disaster", 1]],
+        inCards: [["The Tree Remembers", 2], ["Condemn", 1]],
         extraTech: ["Darth Vader, Twilight of the Apprentice", "The First Legion, Vader's Fist", "Scorpenek Annihilator Droid"],
         mulliganKeep: ["Latts Razzi, Deadly Whipmaster", "Scorch, Imperial Commando", "The Tree Remembers", "Condemn", "Nuvo Vindi, Blue Shadow Perfected"],
         mulliganShip: "Hands with Direct Hit + double 8-drops and no Turn 2–4 ground interaction.",
-        earlyGame: "Don't panic into Gungi/Yaddle/Obi-Wan Shields. Use Scorch (pings upgraded/Shielded units on attack!), Hemlock Weakness tokens, and The Tree Remembers (kills ≤3c units straight through Shields!) to dismantle their wall efficiently.",
-        midGame: "Hold Condemn and No Glory, Only Results for Overgrowth / Bestial Bond Voltron targets and deployed Mace Windu. Watch Turn 4–6 Space pivots: hold an Eager Escort Fighter or Weakness token for Bo-Katan Kryze and Blue Leader.",
+        earlyGame: "Don't panic into Gungi/Yaddle/Obi-Wan Shields. Use Scorch (pings upgraded/Shielded units on attack!), Hemlock Weakness tokens, and The Tree Remembers (kills ≤3c units straight through Shields!) to dismantle their wall while keeping Owen Lars and Door Tech intact for midgame value.",
+        midGame: "Hold Condemn and No Glory, Only Results for Overgrowth / Bestial Bond Voltron targets and deployed Mace Windu. Keep your big ground sweepers (Single Reactor Ignition stays IN!) — Lawbringer and your remaining Hyperspace Disaster already handle their occasional Bo-Katan / Blue Leader flyers.",
         lateGame: "Pre Vizsla + Weakness tokens devastate Mace Blue's wide Jedi boards while spawning Mandalorian tokens. Follow with Lawbringer (naming Heroism gives EVERY Mace unit -2/-2!) and Darth Vader Ambush to end the game before Home One stabilizes them.",
-        watchout: "Beware Reforge (some Heroic lists run it to eat your Condemn or convert your Weakness token into a buff) and Protect the Pod — keep Initiative on key removal turns.",
+        watchout: "Skip Eager Escort Fighter unless your opponent specifically reveals a heavy air-pivot build in Game 1 — cutting Single Reactor Ignition or big ground threats for 4/1 space fighters hurts in long Mace Blue grinds.",
         plan: [
+          "Trim space-only cards (Direct Hit, 1× Hyperspace Disaster) for The Tree Remembers + Condemn #3 — keep Single Reactor Ignition and all late-game closers.",
           "Use Scorch, Weakness tokens, and The Tree Remembers to crack their Shield wall without burning premium removal.",
-          "Save No Glory and Condemn for Overgrowth/Bestial Bond giants and deployed Mace Windu.",
-          "Respect Bo-Katan + Blue Leader/Red Leader space pivots with Eager Escort Fighter, Lawbringer, and Hyperspace Disaster."
+          "Leave Eager Escort Fighter in the sideboard unless they show a heavy Space package in Game 1; Lawbringer + 1× Hyperspace Disaster already answer light flyers."
         ],
         mulligan: "Keep Latts Razzi, Scorch, Nuvo Vindi, The Tree Remembers, or Condemn."
       },
@@ -1258,18 +1265,18 @@
         tone: "warn",
         role: "Proactive Pressure Early → Annihilator/Salvage Lock Late",
         threats: ["Credit Ramp Core: Ant Droid (3×), Expendable Mercenary (3×), Krennic (3×), Resupply Carrier (2×)", "Sith Ground Bombs: Palpatine (3×), Darth Sidious (3×), Darth Vader (3×), Pre Vizsla (3×)", "Capships & SB: Devastator (2×), Cantwell, Lawbringer, Ravager, Annihilator, Sando Aqua Monster SB"],
-        out: [["Latts Razzi, Deadly Whipmaster", 2], ["Owen Lars, Devoted Uncle", 2], ["Imperial Door Technician", 1]],
-        inCards: [["Salvage", 2], ["Annihilator, Tagge's Flagship", 1], ["Hyperspace Disaster", 1], ["Eager Escort Fighter", 1]],
+        out: [["Latts Razzi, Deadly Whipmaster", 2], ["Owen Lars, Devoted Uncle", 2]],
+        inCards: [["Salvage", 2], ["Annihilator, Tagge's Flagship", 1], ["Hyperspace Disaster", 1]],
         extraTech: ["Taramyn Barcona, Eyes Front!", "Ryder Azadi, Restored Governor", "Rey, Skywalker"],
         mulliganKeep: ["Han Solo, Hibernation Sick", "Emperor Palpatine, Consolidating Power", "No Glory, Only Results", "Direct Hit", "Cantwell Arrestor Cruiser"],
-        mulliganShip: "Passive defensive hands full of Door Tech / Owen / Latts that let Krennic ramp to 9 resources uncontested.",
+        mulliganShip: "Passive defensive hands full of Owen / Latts that let Krennic ramp to 9 resources uncontested.",
         earlyGame: "You are the beatdown on Turns 1–4! Stick Han Solo Turn 1 and attack base relentlessly. Use Emperor Palpatine to steal their Ant Droid / Krennic, or No Glory on Ant Droid / Expendable Mercenary so YOU draw the card and deny their value.",
-        midGame: "Kill Resupply Carrier on sight with Direct Hit or Eager Escort Fighter. Use Cantwell Arrestor Cruiser on Turn 7 to permanently freeze their first big Sith bomb (Sidious / Palpatine / Vader) while clocking for 6 in Space.",
-        lateGame: "Win the capship war with Annihilator #1–2 + Salvage: exile their Darth Sidious, Devastator (Lord Vader's Flagship), or opposing Annihilator from hand and deck. Save Hyperspace Disaster for when they double-ship with Credit ramp.",
-        watchout: "howie's PQ Liverpool winner sideboards 2× Sando Aqua Monster + 2× Devotion + 2× Single Reactor Ignition — don't over-commit everything into one arena once they reach 8+ resources.",
+        midGame: "Kill Resupply Carrier on sight with Direct Hit (keep Eager Escort Fighter in the SB — Krennic isn't a small-ship swarm!). Use Cantwell Arrestor Cruiser on Turn 7 to permanently freeze their first big Sith bomb (Darth Sidious / Palpatine / Vader) while clocking for 6 in Space.",
+        lateGame: "Win the capship war with Annihilator #1–2 + Salvage: exile their Darth Sidious, Devastator (Lord Vader's Flagship), or opposing Annihilator from hand and deck. Keep Single Reactor Ignition and Hyperspace Disaster for when they double-deploy with Credit ramp.",
+        watchout: "howie's PQ Liverpool winner sideboards 2× Sando Aqua Monster + 2× Devotion + 2× Single Reactor Ignition — don't dilute your late game with Eager Escort Fighter, and don't over-commit everything into one arena once they reach 8+ resources.",
         plan: [
           "Steal Ant Droid / Expendable Mercenary triggers with No Glory or Palpatine to choke their Credit ramp.",
-          "Win the late game with Annihilator + Salvage exiling Sidious/Devastator from hand and deck.",
+          "Win the late game with Annihilator + Salvage exiling Sidious/Devastator from hand and deck — keep all your late-game haymakers and Door Tech pings.",
           "If Milton Keynes has heavy Krennic hype, side in 1–2 Taramyn Barcona, Eyes Front! to blow up their Credit tokens."
         ],
         mulligan: "Keep Han Solo, Palpatine, Direct Hit, No Glory, or Cantwell."
@@ -1301,20 +1308,20 @@
         wr2w: "36%", rec2w: "5-11-6", wrFull: "36%", ukShare: "8% UK · Top-8 Threat", verdict: "Toughest Heroic Matchup — Respect Burn",
         tone: "bad",
         role: "Strict Survival & Healing (T1–6) → Sidious Lock (T7)",
-        threats: ["Explosive Tempo + Direct Damage: Mace Windu deploy bursts, Red removal, fast ground/space pressure", "Hard to race once early threats stick and follow with Red reach"],
-        out: [["Single Reactor Ignition", 2], ["Annihilator, Tagge's Flagship", 1], ["Emperor Palpatine, Consolidating Power", 1], ["Trask Walker", 1], ["Darth Vader, Useless to Resist", 1]],
-        inCards: [["Eager Escort Fighter", 3], ["The Tree Remembers", 2], ["Condemn", 1]],
+        threats: ["Explosive Ground Tempo + Direct Damage: Mace Windu deploy bursts, Red removal, fast pressure", "Hard to race once early ground threats stick and follow with Red reach"],
+        out: [["Annihilator, Tagge's Flagship", 1], ["Direct Hit", 1], ["Single Reactor Ignition", 1]],
+        inCards: [["The Tree Remembers", 2], ["Condemn", 1]],
         extraTech: ["Retaliation", "Scorpenek Annihilator Droid", "Devotion"],
         mulliganKeep: ["Imperial Door Technician", "Owen Lars, Devoted Uncle", "Latts Razzi, Deadly Whipmaster", "Moff Gideon, Remnant Commander", "Condemn"],
         mulliganShip: "Any hand without at least TWO plays costing 1–3 resources.",
         earlyGame: "Treat Mace Red as pure burn-tempo: every point of base HP counts. Prioritize Door Tech, Owen Restore 2, Gideon recursion, and Latts Razzi kills over trying to race with Han Solo.",
-        midGame: "Condemn deployed Mace immediately (hold Vigilance+Villainy in hand to Disclose!). Chain Imperial Armored Commando, Kelnacca Restore 2, and Shin Hati to eat their midgame curve.",
-        lateGame: "Once you survive to Turn 6–7 above 12 HP, Lost & Forgotten + Darth Sidious + Lawbringer (-2/-2 Heroism or Aggression!) bury them completely.",
-        watchout: "Don't tap out on Turn 5 without a Sentinel or Condemn ready for Mace's deploy burst.",
+        midGame: "Condemn deployed Mace immediately (hold Vigilance+Villainy in hand to Disclose!). Chain Imperial Armored Commando, Kelnacca Restore 2, and Shin Hati to eat their midgame curve — and keep The Tree Remembers for tricky Heroic threats.",
+        lateGame: "Once you survive to Turn 6–7 above 12 HP, Lost and Forgotten + Darth Sidious + Lawbringer (-2/-2 Heroism or Aggression!) plus your remaining Single Reactor Ignition, Trask Walker, and Darth Vader bury them completely.",
+        watchout: "Don't tap out on Turn 5 without a Sentinel or Condemn ready for Mace's deploy burst. Leave Eager Escort Fighter in the SB unless your opponent is specifically on a space-heavy Red list.",
         plan: [
-          "Cut clunky 8–11 drops; load up on early interaction, healing, and Eager Escort Fighter.",
-          "Condemn deployed Mace immediately and stay above 12 HP via Door Tech, Owen, Kelnacca, and Lost & Forgotten.",
-          "Close with Shin Hati + Darth Sidious once the board stabilizes."
+          "Trim only the slowest/narrowest pieces (Annihilator, 1× Direct Hit, 1× Single Reactor Ignition) for The Tree Remembers + Condemn #3 — keep Trask Walker, Darth Vader, and 1× Single Reactor Ignition.",
+          "Condemn deployed Mace immediately and stay above 12 HP via Door Tech, Owen Lars, Kelnacca, and Lost and Forgotten.",
+          "Skip Eager Escort Fighter unless they show a heavy space fleet in Game 1; close with Shin Hati + Darth Sidious."
         ],
         mulligan: "Hard mulligan for Door Tech, Owen Lars, Latts Razzi, Moff Gideon, Imperial Armored Commando, and Condemn."
       },
@@ -1334,7 +1341,7 @@
         lateGame: "Turn 7 Hyperspace Disaster resets their entire 18-ship board in one stroke. Immediately follow with Darth Sidious + Lost and Forgotten (healing out of burn range) and Lawbringer to take over Space.",
         watchout: "Assign indirect damage carefully onto disposable ground units (Door Tech triggers heal 2! Owen triggers Force tutor!) instead of your base whenever possible.",
         plan: [
-          "Ground Sentinels do almost nothing vs 18-ship Boba — board them out for every Space answer.",
+          "Ground Sentinels do almost nothing vs 18-ship Boba — board them out for all 3 Eager Escort Fighters + 3rd Hyperspace Disaster.",
           "Scorch's On-Attack ping hits Pilot-upgraded ships; use Eager Escort + Direct Hit to reach Turn 7 Hyperspace Disaster.",
           "Follow the wipe with Darth Sidious healing + Lawbringer to lock the game."
         ],
@@ -1342,23 +1349,23 @@
       },
       {
         id: "lando-blue", tier: "field", name: "Lando – Blue", subtitle: "Lando Calrissian (LAW) · Blue",
-        wr2w: "46%", rec2w: "5-6-3", wrFull: "50%", ukShare: "9% UK · Shark Favorite", verdict: "Even Skill Matchup — Deny Value",
+        wr2w: "46%", rec2w: "5-6-3", wrFull: "50%", ukShare: "9% UK · Shark Favorite", verdict: "Even Skill Matchup — Keep Full Late Game",
         tone: "warn",
         role: "Balanced Tempo-Midrange (Contest Early, Out-Scale T6–8)",
         threats: ["High-tempo Heroic Blue threats, Shielded units, efficient removal, and slippery midgame swings"],
-        out: [["Single Reactor Ignition", 1], ["Owen Lars, Devoted Uncle", 2], ["Direct Hit", 1]],
-        inCards: [["Eager Escort Fighter", 2], ["The Tree Remembers", 1], ["Condemn", 1]],
+        out: [["Direct Hit", 1], ["Hyperspace Disaster", 1]],
+        inCards: [["Condemn", 1], ["The Tree Remembers", 1]],
         extraTech: ["Retaliation", "Darth Vader, Twilight of the Apprentice"],
         mulliganKeep: ["Han Solo, Hibernation Sick", "Latts Razzi, Deadly Whipmaster", "Moff Gideon, Remnant Commander", "Scorch, Imperial Commando", "Shin Hati, Going Somewhere?"],
         mulliganShip: "Slow control hands with 2+ cards costing 7+ and no Turn 1–3 board presence.",
-        earlyGame: "Dead-even 50% skill matchup. Contest Turns 1–3 proactively with Han, Latts, Gideon, and Scorch so Lando never builds free tempo behind Shields.",
-        midGame: "Save Condemn and No Glory for Lando's midgame swing turns. Drop Shin Hati or Anakin on Turn 5–6 to force Lando onto the back foot.",
+        earlyGame: "Dead-even 50% skill matchup. Contest Turns 1–3 proactively with Han Solo, Latts Razzi, Moff Gideon, and Scorch so Lando never builds free tempo behind Shields.",
+        midGame: "Save Condemn and No Glory for Lando's midgame swing turns. Drop Shin Hati or Anakin on Turn 5–6 to force Lando onto the back foot — keep both Single Reactor Ignitions and Owen Lars intact instead of diluting with Eager Escort Fighter.",
         lateGame: "Pre Vizsla + Weakness tokens swing wide Heroic boards hard, while Lawbringer (naming Heroism -2/-2) and Darth Vader Ambush close decisively before Lando finds a topdeck out.",
-        watchout: "Don't play lazily into Lando's big Turn 5–6 tempo burst — keep Initiative when setting up Anakin or No Glory.",
+        watchout: "Don't cut late-game sweepers for Eager Escort Fighter here — Lando Blue goes long on ground and Shields. Keep Initiative when setting up Anakin or No Glory.",
         plan: [
-          "Contest Turn 1–3 proactively so Lando never snowballs free Shielded tempo.",
+          "Light surgical board only (trim 1× Direct Hit, 1× Hyperspace Disaster → Condemn #3 + The Tree Remembers) — keep Single Reactor Ignition and Owen Lars!",
           "Use Condemn, No Glory, and Pre Vizsla + Weakness tokens to break midgame swings.",
-          "Close decisively with Lawbringer and Vader so a 50/50 match doesn't go to time."
+          "Close decisively with Lawbringer and Darth Vader so a 50/50 match doesn't go to time."
         ],
         mulligan: "Keep Han Solo, Latts Razzi, Moff Gideon, Scorch, and a 5–6 cost swing."
       },
@@ -1373,13 +1380,13 @@
         extraTech: ["Rey, Skywalker", "Ravager, Final Imperial Command"],
         mulliganKeep: ["Direct Hit", "Eager Escort Fighter", "Scorch, Imperial Commando", "Cantwell Arrestor Cruiser", "Lawbringer, Shadow Over Lothal"],
         mulliganShip: "All-ground-removal hands with zero space interaction.",
-        earlyGame: "Hemlock DV crushes Luke DV (86% WR). Use Scorch, Direct Hit, and Eager Escort Fighter to trim Luke's early Fighters while ramping smoothly to Turn 7–8.",
+        earlyGame: "Hemlock DV crushes Luke DV (86% WR). Because Luke DV actually runs a real Fighter/Pilot air wing, use Scorch, Direct Hit, and Eager Escort Fighter to trim Luke's early Fighters while ramping smoothly to Turn 7–8.",
         midGame: "Hold Hyperspace Disaster for Luke's Fighter push, and use Cantwell / Condemn to blank deployed Luke pilots.",
         lateGame: "Your top-end strictly outclasses Luke DV: Lawbringer (-2/-2 Heroism!) wipes their entire Fighter squadron, and Annihilator + Darth Vader end the game rapidly so Luke can't stall to time.",
-        watchout: "Play briskly! Luke DV games can drag if you only trade defensively — slam Lawbringer and Vader to close.",
+        watchout: "Play briskly! Luke DV games can drag if you only trade defensively — slam Lawbringer and Darth Vader to close.",
         plan: [
           "Hemlock DV dominates Luke DV (86%) — our Space wipes and top-end strictly outclass theirs.",
-          "Use Eager Escort + Direct Hit + Hyperspace Disaster on Fighters, then close fast with Lawbringer, Annihilator, and Vader."
+          "Use Eager Escort + Direct Hit + Hyperspace Disaster on Fighters, then close fast with Lawbringer, Annihilator, and Darth Vader."
         ],
         mulligan: "Keep early curve + Direct Hit / Cantwell / Lawbringer."
       },
@@ -1394,16 +1401,42 @@
         extraTech: ["The First Legion, Vader's Fist", "Retaliation"],
         mulliganKeep: ["Moff Gideon, Remnant Commander", "Imperial Armored Commando", "Condemn", "No Glory, Only Results", "Shin Hati, Going Somewhere?"],
         mulliganShip: "Hands clogged with Direct Hit or Hyperspace Disaster (Maul BF is almost entirely Ground).",
-        earlyGame: "2S Johannes DSP won PQ Southampton on Maul BF. Deploy Sentinels (Gideon, Armored Commando) and tag Maul's early Force units with Weakness tokens to ruin their Overwhelm/double-attack math.",
+        earlyGame: "2S Johannes DSP won PQ Southampton on Maul BF. Deploy Sentinels (Moff Gideon, Imperial Armored Commando) and tag Maul's early Force units with Weakness tokens to ruin their Overwhelm/double-attack math.",
         midGame: "Wait for them to invest Lightsaber/Force upgrades before firing No Glory, Lost and Forgotten, or Condemn for crushing 2-for-1 swings. The Tree Remembers shuts off troublesome Force triggers cleanly.",
-        lateGame: "Once you exhaust their first wave of threats, Sidious healing + Pre Vizsla + uncontested Cantwell/Lawbringer in Space finish the match cleanly.",
+        lateGame: "Once you exhaust their first wave of threats, Darth Sidious healing + Pre Vizsla + uncontested Cantwell/Lawbringer in Space finish the match cleanly.",
         watchout: "Never double-block poorly into Maul's multi-unit attack trigger — keep Weakness tokens on his biggest Overwhelm threat.",
         plan: [
-          "Board out Space-only hate for Condemn #3 + The Tree Remembers.",
+          "Board out Space-only hate for Condemn #3 + The Tree Remembers (zero Eager Escort Fighter).",
           "Weakness tokens + Condemn break Maul's Overwhelm math; punish upgrades with No Glory & Lost and Forgotten.",
           "Close uncontested in Space with Cantwell & Lawbringer."
         ],
         mulligan: "Keep Moff Gideon, Imperial Armored Commando, Condemn, No Glory, and Shin Hati."
+      },
+      {
+        id: "sidious-command", tier: "field", name: "Darth Sidious – Command", subtitle: "Darth Sidious, There Is No Mercy (HMW) · Origin Tree (30 HP)",
+        wr2w: "Sim TBD", rec2w: "Awaiting Sim", wrFull: "Baseline Prep", ukShare: "1st PQ Brno · 2nd Querétaro · 7-4 SQ Melbourne (Ground-Heavy)", verdict: "Baseline Prep — Ready for Your Sim Results",
+        tone: "warn",
+        role: "Ground Survival & Anti-Ramp (Pending Sim Tuning)",
+        threats: [
+          "Heavily Ground (34–41 Ground / 0–6 Space): BT-1, HK-47, 0-0-0, Commander Pyre, General Veers, Knight of Ren, Krrsantan, First Legion",
+          "Origin Tree Ramp & 4-Dmg Ping Engine: Overgrowth (3×), Open Fire (3×), Craving Power (3×), Hidden Sidious leader (6c 4/5)",
+          "Top-End Closers: Ninth Sister (2–3×), General Grievous, Snoke, Darth Vader, and 0–2× Devastator (Hunting the Rebellion)"
+        ],
+        out: [["Direct Hit", 2], ["Hyperspace Disaster", 1]],
+        inCards: [["The Tree Remembers", 2], ["Condemn", 1]],
+        extraTech: ["Stormtrooper Patrol", "Scorpenek Annihilator Droid", "Retaliation"],
+        mulliganKeep: ["Imperial Door Technician", "Moff Gideon, Remnant Commander", "Imperial Armored Commando", "The Tree Remembers", "Condemn"],
+        mulliganShip: "Space-only removal (Direct Hit / Hyperspace Disaster) or slow hands with zero Turn 1–3 ground blockers.",
+        earlyGame: "Baseline note (awaiting sim data): Origin Tree lists pack 34–41 Ground units and 0–6 Space units. Use Moff Gideon, Latts Razzi, Imperial Door Technician, and Hemlock Weakness tokens to keep their attackers below 4 power so Sidious's 1-damage ping never triggers.",
+        midGame: "Baseline note: Condemn and No Glory answer Ninth Sister, Krrsantan, and Grievous cleanly, while The Tree Remembers removes BT-1 / HK-47 / 0-0-0 / Veers early or blanks big threats. Keep Single Reactor Ignition IN against wide Overgrowth boards — zero Eager Escort Fighter.",
+        lateGame: "Baseline note: Stabilize with Darth Sidious (5/8 Restore 3) + Lost and Forgotten, then close uncontested in Space via Cantwell and Lawbringer (naming Aggression -2/-2!). Ready to refine exact Turn 6–9 lines once your sim results come in.",
+        watchout: "Baseline placeholder — paste your simulation findings here to lock in exact keep/mulligan thresholds, win rate, and final In/Out counts (keep 1× Hyperspace Disaster only if they show Devastator in Game 1).",
+        plan: [
+          "Verified list shell (Brno 1st, Querétaro 2nd, Melbourne 7-4): 34–41 Ground units, 0–6 Space units, Origin Tree + Overgrowth ramp.",
+          "Tentative baseline board: Trim Direct Hit + 1× Hyperspace Disaster → +2 The Tree Remembers, +1 Condemn (ZERO Eager Escort Fighter; keep Single Reactor Ignition!).",
+          "Awaiting your game-simulation results to tune final sideboard swaps, clock notes, and exact win-rate expectations."
+        ],
+        mulligan: "Baseline keep: Imperial Door Technician, Moff Gideon, Latts Razzi, Imperial Armored Commando, The Tree Remembers, or Condemn."
       }
     ];
 
@@ -1465,6 +1498,100 @@
     function cardThumbHtml(name) {
       const c = getCard(name);
       return `<img src="${swudbThumb(c.id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,'${c.id}',false)" class="card-thumb" />`;
+    }
+
+    // Universal HTML-safe card mention auto-linker (hover = card art popup, click = zoom modal)
+    const { CARD_MENTION_RE, CARD_ALIAS_LOOKUP, COMMON_WORD_CARDS } = (() => {
+      const map = new Map();
+      const AMBIGUOUS_BASE = new Set(["Lando Calrissian", "Darth Maul", "Director Krennic", "Devastator", "Darth Vader", "Bossk"]);
+      const COMMON_WORD_CARDS = new Set(["breach", "repair", "migrate", "ravage", "stockpile", "devotion", "salvage", "condemn"]);
+      const add = (alias, canonical) => {
+        if (!alias || alias.length < 3) return;
+        const key = alias.toLowerCase();
+        if (!map.has(key)) map.set(key, canonical);
+      };
+      for (const name of [...Object.keys(SPECIAL_CARDS), ...Object.keys(CARD_DB)]) {
+        add(name, name);
+        const comma = name.indexOf(",");
+        if (comma > 0) {
+          const base = name.slice(0, comma).trim();
+          if (!AMBIGUOUS_BASE.has(base)) add(base, name);
+        }
+      }
+      const shorthands = [
+        ["Doctor Hemlock", "Doctor Hemlock, Emotion Has No Place Here"],
+        ["Hemlock", "Doctor Hemlock, Emotion Has No Place Here"],
+        ["Imperial Door Tech", "Imperial Door Technician"],
+        ["Door Tech", "Imperial Door Technician"],
+        ["Owen", "Owen Lars, Devoted Uncle"],
+        ["Latts", "Latts Razzi, Deadly Whipmaster"],
+        ["Gideon", "Moff Gideon, Remnant Commander"],
+        ["Nuvo", "Nuvo Vindi, Blue Shadow Perfected"],
+        ["Armored Commando", "Imperial Armored Commando"],
+        ["Palpatine", "Emperor Palpatine, Consolidating Power"],
+        ["No Glory", "No Glory, Only Results"],
+        ["Anakin", "Anakin Skywalker, Champion of Mortis"],
+        ["Lost & Forgotten", "Lost and Forgotten"],
+        ["Lost &amp; Forgotten", "Lost and Forgotten"],
+        ["Cantwell", "Cantwell Arrestor Cruiser"],
+        ["Darth Sidious", "Darth Sidious, Move Against the Jedi"],
+        ["Sidious", "Darth Sidious, Move Against the Jedi"],
+        ["Darth Vader", "Darth Vader, Useless to Resist"],
+        ["Vader", "Darth Vader, Useless to Resist"],
+        ["Trask", "Trask Walker"],
+        ["SRI", "Single Reactor Ignition"],
+        ["Eager Escort Fighters", "Eager Escort Fighter"],
+        ["Eager Escort", "Eager Escort Fighter"],
+        ["Tree Remembers", "The Tree Remembers"],
+        ["Single Reactor Ignitions", "Single Reactor Ignition"],
+        ["Annihilators", "Annihilator, Tagge's Flagship"],
+        ["Trask Walkers", "Trask Walker"],
+        ["Onyx Brute", "Onyx Squadron Brute"],
+        ["Taramyn", "Taramyn Barcona, Eyes Front!"],
+        ["Ryder", "Ryder Azadi, Restored Governor"],
+        ["Scorpenek", "Scorpenek Annihilator Droid"],
+        ["Lookouts", "Remnant Lookouts"]
+      ];
+      for (const [alias, canonical] of shorthands) add(alias, canonical);
+      const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const sorted = [...map.keys()].sort((a, b) => b.length - a.length);
+      return {
+        CARD_MENTION_RE: new RegExp(`(?<![A-Za-z0-9_])(${sorted.map(escRe).join("|")})(?![A-Za-z0-9_])`, "gi"),
+        CARD_ALIAS_LOOKUP: map,
+        COMMON_WORD_CARDS
+      };
+    })();
+
+    function linkCardMentions(htmlStr) {
+      if (!htmlStr) return "";
+      const parts = String(htmlStr).split(/(<[^>]+>)/g);
+      let skipDepth = 0;
+      let inMention = false;
+      return parts.map(part => {
+        if (!part) return "";
+        if (part.startsWith("<")) {
+          if (/^<(button|a|h[1-6]|script|style)\b/i.test(part)) skipDepth++;
+          else if (/^<\/(button|a|h[1-6]|script|style)>/i.test(part)) skipDepth = Math.max(0, skipDepth - 1);
+          else if (/^<span\b[^>]*card-mention/i.test(part)) inMention = true;
+          else if (inMention && /^<\/span>/i.test(part)) inMention = false;
+          return part;
+        }
+        if (skipDepth > 0 || inMention) return part;
+        return part.replace(CARD_MENTION_RE, (match, _g1, offset, full) => {
+          const key = match.toLowerCase();
+          const canonical = CARD_ALIAS_LOOKUP.get(key);
+          if (!canonical) return match;
+          if (COMMON_WORD_CARDS.has(key) && match[0] === match[0].toLowerCase()) return match;
+          const after = full.slice(offset + match.length);
+          const before = full.slice(Math.max(0, offset - 12), offset);
+          // Avoid false positives when referring to deck archetypes or opponent leaders
+          if ((key === "hemlock" || key === "doctor hemlock") && /^\s+(?:Red|DV|Data Vault|Blue|Green|Pilot|Mirrors?|–|-)\b/i.test(after)) return match;
+          if ((key === "sidious" || key === "darth sidious") && /^\s*(?:Command|Green|Leader|–|-|'s\s+1-damage)/i.test(after)) return match;
+          if (key === "vader" && /\bLord\s+$/i.test(before)) return match;
+          if (key === "vader" && /^'s\s+Fist\b/i.test(after)) return match;
+          return `<span class="card-mention" data-hover-card="${esc(canonical)}" data-inspect="${esc(canonical)}">${match}</span>`;
+        });
+      }).join("");
     }
 
     function adjustCard(zone, name, delta) {
@@ -2215,7 +2342,7 @@
                         ${h.cards.map(n => {
                           const c = getCard(n);
                           return `
-                            <button type="button" data-inspect="${esc(n)}" class="card-art-wrap cursor-pointer">
+                            <button type="button" data-inspect="${esc(n)}" data-hover-card="${esc(n)}" class="card-art-wrap cursor-pointer">
                               <img src="${swudbThumb(c.id)}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,'${c.id}',false)" class="card-art-img" />
                             </button>
                           `;
@@ -2233,49 +2360,100 @@
           </div>
         `;
       } else if (state.guideChapter === "phases") {
+        const phaseTile = (name, badge, back = false) => {
+          const c = getCard(name);
+          const shortName = back ? "Hemlock (3/6)" : name.split(",")[0];
+          return `
+            <button type="button" data-inspect="${esc(name)}" data-hover-card="${esc(name)}" class="text-left group cursor-pointer">
+              <div class="card-art-wrap ${c.id === "HMW_003" ? "showcase-frame" : ""}">
+                <img src="${swudbThumb(c.id, back)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,'${c.id}',${back})" class="card-art-img" />
+                <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/85 border border-white/20 text-[9px] mono font-semibold text-[#8cc63f]">${esc(badge)}</span>
+              </div>
+              <div class="text-[11px] text-[#b4b9c8] group-hover:text-[#f3f4f8] truncate mt-1 text-center">${esc(shortName)}</div>
+            </button>
+          `;
+        };
+
+        const earlyStrip = [
+          ["Han Solo, Hibernation Sick", "T1 · 1c"],
+          ["Owen Lars, Devoted Uncle", "T1 · 1c"],
+          ["Imperial Door Technician", "T1 · 1c"],
+          ["Latts Razzi, Deadly Whipmaster", "T2 · 3c"],
+          ["Moff Gideon, Remnant Commander", "T2 · 3c"],
+          ["Imperial Armored Commando", "T3 · 4c"]
+        ];
+        const midStrip = [
+          ["Shin Hati, Going Somewhere?", "T4 · 5c"],
+          ["Craving Power", "T4 · 5c"],
+          ["Doctor Hemlock, Emotion Has No Place Here", "T5 DEPLOY", true],
+          ["Anakin Skywalker, Champion of Mortis", "T5 · 6c"],
+          ["Darth Sidious, Move Against the Jedi", "T6 · 7c"],
+          ["Cantwell Arrestor Cruiser", "T6 · 7c"]
+        ];
+        const lateStrip = [
+          ["Lawbringer, Shadow Over Lothal", "T7 · 8c"],
+          ["Pre Vizsla, Strong-Willed Ruler", "T7 · 8c"],
+          ["Darth Vader, Useless to Resist", "T7 · 8c"],
+          ["Trask Walker", "T7 · 8c"],
+          ["Single Reactor Ignition", "T9 · 10c"],
+          ["Annihilator, Tagge's Flagship", "T10 · 11c"]
+        ];
+
         el.innerHTML = `
-          <div class="surface rounded-lg p-6 space-y-6">
-            <div>
-              <div class="text-xs uppercase tracking-wider text-[#8cc63f] font-medium">Chapter 3 · Turn-by-Turn Roadmap</div>
-              <h3 class="text-[17px] font-semibold text-[#f0f2f5] mt-1">Early Game, Midgame, Late Game &amp; Beating the 55-Min Clock</h3>
+          <div class="surface rounded-xl p-6 sm:p-7 space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-[#8cc63f] font-semibold">Chapter 3 · Turn-by-Turn Roadmap</div>
+                <h3 class="text-[18px] font-semibold text-[#f3f4f8] mt-1">Early Game, Midgame, Late Game &amp; Beating the 55-Min Clock</h3>
+              </div>
+              <span class="text-xs text-[#83899b]">Hover any underlined card name or tile for instant card art</span>
             </div>
 
             <!-- Early Game -->
-            <div class="surface-inset rounded-lg p-5 space-y-3">
-              <div class="flex items-center justify-between border-b hairline pb-2">
-                <span class="text-[14px] font-semibold text-[#f0f2f5]">Early Game · Turns 1–3 (2 to 4 Resources)</span>
+            <div class="surface-inset rounded-xl p-5 space-y-4 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-2.5">
+                <span class="text-[15px] font-semibold text-[#f3f4f8]">Early Game · Turns 1–3 (2 to 4 Resources)</span>
                 <span class="mono text-xs text-[#8cc63f]">Objective: Tax Combat &amp; Protect HP</span>
               </div>
-              <ul class="space-y-2 text-xs text-[#d1d5db] list-disc pl-4 leading-relaxed">
-                <li><strong class="text-[#f0f2f5]">Turn 1 (2 Resources):</strong> Play your 1-drop (<strong class="text-[#f0f2f5]">Han Solo</strong> &gt; <strong class="text-[#f0f2f5]">Owen Lars</strong> &gt; <strong class="text-[#f0f2f5]">Imperial Door Tech</strong> in blind G1) AND leave 1 resource open to fire <strong class="text-[#f0f2f5]">Doctor Hemlock's [1] Weakness token</strong> onto their Turn-1 unit! Turning an opponent's 2/2 or 3/2 into a 1/1 or 2/1 on Turn 1 breaks aggro math immediately.</li>
-                <li><strong class="text-[#f0f2f5]">Turn 2 (3 Resources):</strong> Prioritize curving a 3-drop (<strong class="text-[#f0f2f5]">Latts Razzi</strong> to delete their Turn-1 play, <strong class="text-[#f0f2f5]">Moff Gideon</strong> to build your Sentinel wall, <strong class="text-[#f0f2f5]">Scorch</strong> to pressure Shields, or <strong class="text-[#f0f2f5]">Nuvo Vindi</strong> to start Weakness chaining) over leaving 1 resource floating. Remember: <em>curving out beats a lone Weakness token on Turn 2!</em></li>
-                <li><strong class="text-[#f0f2f5]">Turn 3 (4 Resources):</strong> Slam <strong class="text-[#f0f2f5]">Imperial Armored Commando</strong> (4/3 Shielded Sentinel) or <strong class="text-[#f0f2f5]">Kelnacca</strong> (4/5 Restore 2), or play a 3-drop + Hemlock [1] Weakness token. Fight for Initiative on Turn 3 if you hold <strong class="text-[#f0f2f5]">Shin Hati</strong> or <strong class="text-[#f0f2f5]">Craving Power</strong> for Turn 4!</li>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                ${earlyStrip.map(([n, b, bk]) => phaseTile(n, b, !!bk)).join("")}
+              </div>
+              <ul class="space-y-2.5 text-[13px] text-[#d1d5db] list-disc pl-4 leading-relaxed pt-1">
+                <li><strong class="text-[#f3f4f8]">Turn 1 (2 Resources):</strong> Play your 1-drop (<strong class="text-[#f3f4f8]">Han Solo</strong> &gt; <strong class="text-[#f3f4f8]">Owen Lars</strong> &gt; <strong class="text-[#f3f4f8]">Imperial Door Tech</strong> in blind G1) AND leave 1 resource open to fire <strong class="text-[#f3f4f8]">Doctor Hemlock</strong>'s [1] Weakness token onto their Turn-1 unit! Turning an opponent's 2/2 or 3/2 into a 1/1 or 2/1 on Turn 1 breaks aggro math immediately.</li>
+                <li><strong class="text-[#f3f4f8]">Turn 2 (3 Resources):</strong> Prioritize curving a 3-drop (<strong class="text-[#f3f4f8]">Latts Razzi</strong> to delete their Turn-1 play, <strong class="text-[#f3f4f8]">Moff Gideon</strong> to build your Sentinel wall, <strong class="text-[#f3f4f8]">Scorch</strong> to pressure Shields, or <strong class="text-[#f3f4f8]">Nuvo Vindi</strong> to start Weakness chaining) over leaving 1 resource floating. Remember: <em>curving out beats a lone Weakness token on Turn 2!</em></li>
+                <li><strong class="text-[#f3f4f8]">Turn 3 (4 Resources):</strong> Slam <strong class="text-[#f3f4f8]">Imperial Armored Commando</strong> (4/3 Shielded Sentinel) or <strong class="text-[#f3f4f8]">Kelnacca</strong> (4/5 Restore 2), or play a 3-drop + Hemlock [1] Weakness token. Fight for Initiative on Turn 3 if you hold <strong class="text-[#f3f4f8]">Shin Hati</strong> or <strong class="text-[#f3f4f8]">Craving Power</strong> for Turn 4!</li>
               </ul>
             </div>
 
             <!-- Midgame -->
-            <div class="surface-inset rounded-lg p-5 space-y-3">
-              <div class="flex items-center justify-between border-b hairline pb-2">
-                <span class="text-[14px] font-semibold text-[#f0f2f5]">Midgame · Turns 4–6 (5 to 7 Resources)</span>
+            <div class="surface-inset rounded-xl p-5 space-y-4 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-2.5">
+                <span class="text-[15px] font-semibold text-[#f3f4f8]">Midgame · Turns 4–6 (5 to 7 Resources)</span>
                 <span class="mono text-xs text-[#eab308]">Objective: Pivot From Defense to Threat</span>
               </div>
-              <ul class="space-y-2 text-xs text-[#d1d5db] list-disc pl-4 leading-relaxed">
-                <li><strong class="text-[#f0f2f5]">Turn 4 (5 Resources):</strong> Your first major swing turn. Drop <strong class="text-[#f0f2f5]">Shin Hati</strong> (if she's your solo non-leader ground unit she becomes a 6/6 Sentinel!), steal a key 3-drop with <strong class="text-[#f0f2f5]">Emperor Palpatine</strong>, delete a Shielded bomb with <strong class="text-[#f0f2f5]">No Glory</strong>, or attach <strong class="text-[#f0f2f5]">Craving Power</strong> (+2/+2 &amp; punch) to flip the race.</li>
-                <li><strong class="text-[#f0f2f5]">Turn 5 (6 Resources — Hemlock Double-Weakness Deploy Turn!):</strong> Under SWU Comprehensive Rules (CR 3.4.4), a leader always deploys <strong>ready</strong> even if already exhausted. Whenever you have 1 spare resource, fire Hemlock's front <span class="mono">[1, exhaust]</span> ability <em>before</em> deploying, then Epic Action deploy him ready as a 3/6 and attack to drop a <strong>2nd Weakness token</strong> (even stacked onto the same unit!) — pairing smoothly with <strong class="text-[#f0f2f5]">Shin Hati</strong>, <strong class="text-[#f0f2f5]">No Glory</strong>, or <strong class="text-[#f0f2f5]">Craving Power</strong> (or saving 6 full resources for <strong class="text-[#f0f2f5]">Anakin -3/-3</strong> / <strong class="text-[#f0f2f5]">Lost and Forgotten</strong>).</li>
-                <li><strong class="text-[#f0f2f5]">Turn 6 (7 Resources — The Lock Turn):</strong> Choose your weapon based on the arena: <strong class="text-[#f0f2f5]">Darth Sidious</strong> (5/8 Restore 3 — immediately starts shooting units when you heal!), <strong class="text-[#f0f2f5]">Cantwell Arrestor Cruiser</strong> (permanently exhausts their scariest threat — remember to hold [Vig][Vig][Vil] in hand!), or <strong class="text-[#f0f2f5]">Hyperspace Disaster</strong> to wipe Bossk/Boba skies clean.</li>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                ${midStrip.map(([n, b, bk]) => phaseTile(n, b, !!bk)).join("")}
+              </div>
+              <ul class="space-y-2.5 text-[13px] text-[#d1d5db] list-disc pl-4 leading-relaxed pt-1">
+                <li><strong class="text-[#f3f4f8]">Turn 4 (5 Resources):</strong> Your first major swing turn. Drop <strong class="text-[#f3f4f8]">Shin Hati</strong> (if she's your solo non-leader ground unit she becomes a 6/6 Sentinel!), steal a key 3-drop with <strong class="text-[#f3f4f8]">Emperor Palpatine</strong>, delete a Shielded bomb with <strong class="text-[#f3f4f8]">No Glory</strong>, or attach <strong class="text-[#f3f4f8]">Craving Power</strong> (+2/+2 &amp; punch) to flip the race.</li>
+                <li><strong class="text-[#f3f4f8]">Turn 5 (6 Resources — Hemlock Double-Weakness Deploy Turn!):</strong> Under SWU Comprehensive Rules (CR 3.4.4), a leader always deploys <strong>ready</strong> even if already exhausted. Whenever you have 1 spare resource, fire Hemlock's front <span class="mono">[1, exhaust]</span> ability <em>before</em> deploying, then Epic Action deploy him ready as a 3/6 and attack to drop a <strong>2nd Weakness token</strong> (even stacked onto the same unit!) — pairing smoothly with <strong class="text-[#f3f4f8]">Shin Hati</strong>, <strong class="text-[#f3f4f8]">No Glory</strong>, or <strong class="text-[#f3f4f8]">Craving Power</strong> (or saving 6 full resources for <strong class="text-[#f3f4f8]">Anakin</strong> -3/-3 / <strong class="text-[#f3f4f8]">Lost and Forgotten</strong>).</li>
+                <li><strong class="text-[#f3f4f8]">Turn 6 (7 Resources — The Lock Turn):</strong> Choose your weapon based on the arena: <strong class="text-[#f3f4f8]">Darth Sidious</strong> (5/8 Restore 3 — immediately starts shooting units when you heal!), <strong class="text-[#f3f4f8]">Cantwell Arrestor Cruiser</strong> (permanently exhausts their scariest threat — remember to hold [Vig][Vig][Vil] in hand!), or <strong class="text-[#f3f4f8]">Hyperspace Disaster</strong> to wipe Bossk/Boba skies clean.</li>
               </ul>
             </div>
 
             <!-- Late Game -->
-            <div class="surface-inset rounded-lg p-5 space-y-3">
-              <div class="flex items-center justify-between border-b hairline pb-2">
-                <span class="text-[14px] font-semibold text-[#f0f2f5]">Late Game · Turns 7+ (8 to 11+ Resources)</span>
+            <div class="surface-inset rounded-xl p-5 space-y-4 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b hairline pb-2.5">
+                <span class="text-[15px] font-semibold text-[#f3f4f8]">Late Game · Turns 7+ (8 to 11+ Resources)</span>
                 <span class="mono text-xs text-[#4ade80]">Objective: Close Cleanly Inside 55 Minutes</span>
               </div>
-              <ul class="space-y-2 text-xs text-[#d1d5db] list-disc pl-4 leading-relaxed">
-                <li><strong class="text-[#f0f2f5]">Turn 7 (8 Resources — Your Power Spike):</strong> You have FOUR elite 8-drops: <strong class="text-[#f0f2f5]">Lawbringer</strong> (-2/-2 aspect sweep + 7/7 flyer), <strong class="text-[#f0f2f5]">Pre Vizsla</strong> (pair with Hemlock Weakness tokens to wipe ≤6 total HP and spawn 2–3 Mandalorians), <strong class="text-[#f0f2f5]">Darth Vader, Useless to Resist</strong> (8/8 Ambush + gives ALL subsequent units Ambush to close stalled boards fast!), and <strong class="text-[#f0f2f5]">Trask Walker</strong> (recurs Sidious/Anakin/Cantwell or heals 3 to fire Sidious).</li>
-                <li><strong class="text-[#f0f2f5]">Turns 9–10 (10–11 Resources):</strong> <strong class="text-[#f0f2f5]">Single Reactor Ignition</strong> (10c) is both your emergency panic wipe AND a direct burn finisher (deals 1 to their base per enemy unit destroyed!). <strong class="text-[#f0f2f5]">Annihilator</strong> (11c) + <strong class="text-[#f0f2f5]">Salvage</strong> ends every control mirror by erasing their best bombs from hand and deck.</li>
-                <li><strong class="text-[#f0f2f5]">NXS_Emi 55-Minute Clock Rule:</strong> Never play Game 1 to Turn 14 when you're clearly behind! Decide your resource during your opponent's turn, turn units sideways at base once stabilized on Turn 6+, and if you're losing a slow Game 1 vs Hemlock Red or Krennic with ≤28 minutes left, <strong>concede cleanly</strong> so your superior post-board 60+10 wins Games 2 &amp; 3 with time to spare.</li>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                ${lateStrip.map(([n, b, bk]) => phaseTile(n, b, !!bk)).join("")}
+              </div>
+              <ul class="space-y-2.5 text-[13px] text-[#d1d5db] list-disc pl-4 leading-relaxed pt-1">
+                <li><strong class="text-[#f3f4f8]">Turn 7 (8 Resources — Your Power Spike):</strong> You have FOUR elite 8-drops: <strong class="text-[#f3f4f8]">Lawbringer</strong> (-2/-2 aspect sweep + 7/7 flyer), <strong class="text-[#f3f4f8]">Pre Vizsla</strong> (pair with Hemlock Weakness tokens to wipe ≤6 total HP and spawn 2–3 Mandalorians), <strong class="text-[#f3f4f8]">Darth Vader, Useless to Resist</strong> (8/8 Ambush + gives ALL subsequent units Ambush to close stalled boards fast!), and <strong class="text-[#f3f4f8]">Trask Walker</strong> (recurs Sidious/Anakin/Cantwell or heals 3 to fire Sidious).</li>
+                <li><strong class="text-[#f3f4f8]">Turns 9–10 (10–11 Resources):</strong> <strong class="text-[#f3f4f8]">Single Reactor Ignition</strong> (10c) is both your emergency panic wipe AND a direct burn finisher (deals 1 to their base per enemy unit destroyed!). <strong class="text-[#f3f4f8]">Annihilator</strong> (11c) + <strong class="text-[#f3f4f8]">Salvage</strong> ends every control mirror by erasing their best bombs from hand and deck.</li>
+                <li><strong class="text-[#f3f4f8]">NXS_Emi 55-Minute Clock Rule:</strong> Never play Game 1 to Turn 14 when you're clearly behind! Decide your resource during your opponent's turn, turn units sideways at base once stabilized on Turn 6+, and if you're losing a slow Game 1 vs Hemlock Red or Krennic with ≤28 minutes left, <strong>concede cleanly</strong> so your superior post-board 60+10 wins Games 2 &amp; 3 with time to spare.</li>
               </ul>
             </div>
           </div>
@@ -2319,7 +2497,7 @@
                   ${m.mulliganKeep.map(n => {
                     const c = getCard(n);
                     return `
-                      <button type="button" data-inspect="${esc(n)}" class="text-left group">
+                      <button type="button" data-inspect="${esc(n)}" data-hover-card="${esc(n)}" class="text-left group cursor-pointer">
                         <div class="card-art-wrap">
                           <img src="${swudbThumb(c.id)}" alt="${esc(n)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,'${c.id}',false)" class="card-art-img" />
                         </div>
@@ -2356,6 +2534,7 @@
           </div>
         `;
       }
+      el.innerHTML = linkCardMentions(el.innerHTML);
     }
 
     // =========================================================================
@@ -2625,7 +2804,7 @@
                 <!-- Rank + Visual Card Art -->
                 <div class="flex items-start gap-3 shrink-0">
                   <div class="mono text-[15px] font-semibold w-8 pt-1 ${item.rank <= 6 ? "text-[#8cc63f]" : "text-[#6b7280]"}">#${item.rank}</div>
-                  <button type="button" data-inspect="${esc(item.name)}" class="card-art-wrap w-[78px] sm:w-[86px] cursor-pointer shrink-0">
+                  <button type="button" data-inspect="${esc(item.name)}" data-hover-card="${esc(item.name)}" class="card-art-wrap w-[78px] sm:w-[86px] cursor-pointer shrink-0">
                     <img src="${swudbThumb(c.id)}" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="window.__imgFallback(this,'${c.id}',false)" class="card-art-img" />
                   </button>
                 </div>
@@ -2633,7 +2812,7 @@
                 <!-- Rationale -->
                 <div class="flex-1 min-w-0 space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-inspect="${esc(item.name)}" class="card-link text-[14px] font-semibold text-[#f0f2f5] text-left">${esc(item.name)}</button>
+                    <button type="button" data-inspect="${esc(item.name)}" data-hover-card="${esc(item.name)}" class="card-link text-[14px] font-semibold text-[#f0f2f5] text-left">${esc(item.name)}</button>
                     ${tierBadge(item.tier)}
                     <span class="mono text-[11px] text-[#6b7280]">${esc(costStr)} · ${esc(c.id)}</span>
                   </div>
@@ -2644,7 +2823,7 @@
                     <span class="text-[#6b7280]">|</span>
                     <span class="mono text-[#8cc63f]">Rec: ${esc(item.copies)}</span>
                   </div>
-                  <p class="text-xs text-[#d1d5db] leading-relaxed">${esc(item.why)}</p>
+                  <p class="text-xs text-[#d1d5db] leading-relaxed">${linkCardMentions(esc(item.why))}</p>
                 </div>
 
                 <!-- Quick Actions -->
@@ -2796,7 +2975,7 @@
         <div class="px-6 py-4 border-b hairline bg-[#16181c]">
           <div class="text-[11px] uppercase tracking-wider text-[#6b7280] mb-2">Key UK Threats to Respect</div>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-xs text-[#d1d5db] list-disc pl-4">
-            ${m.threats.map(t => `<li>${esc(t)}</li>`).join("")}
+            ${m.threats.map(t => `<li>${linkCardMentions(esc(t))}</li>`).join("")}
           </ul>
         </div>
 
@@ -2862,12 +3041,12 @@
           <div>
             <div class="text-[11px] uppercase tracking-wider text-[#6b7280] mb-2">Quick Between-Round Game Plan</div>
             <ul class="space-y-2 text-[#d1d5db] list-disc pl-4 leading-relaxed">
-              ${m.plan.map(p => `<li>${esc(p)}</li>`).join("")}
+              ${m.plan.map(p => `<li>${linkCardMentions(esc(p))}</li>`).join("")}
             </ul>
           </div>
           <div class="surface-inset rounded-md p-3.5">
             <span class="text-[#8cc63f] font-medium mr-1.5">Mulligan:</span>
-            <span class="text-[#d1d5db]">${esc(m.mulligan)}</span>
+            <span class="text-[#d1d5db]">${linkCardMentions(esc(m.mulligan))}</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 pt-1">
             <span class="text-[#6b7280] mr-1">Extra DB tech for this matchup:</span>
@@ -2913,6 +3092,9 @@
       document.getElementById("nexus-logo").src = LOGO_URI;
       document.getElementById("visual-logo").src = LOGO_URI;
       document.getElementById("db-count-badge").textContent = Object.keys(CARD_DB).length;
+      document.querySelectorAll("#builder-view-critique p, #builder-view-critique td").forEach(node => {
+        node.innerHTML = linkCardMentions(node.innerHTML);
+      });
 
       ["img-leader-front", "vis-leader-front"].forEach(id => {
         const el = document.getElementById(id);
