@@ -107,6 +107,20 @@
     }
     .tab-btn:hover { color: var(--ink); }
     .tab-btn.active { color: var(--ink); border-bottom-color: var(--lime); }
+    .tab-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 2px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      border-bottom: 2px solid transparent;
+      transition: color 120ms ease, border-color 120ms ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .tab-link:hover { color: var(--ink); border-bottom-color: rgba(140, 198, 63, 0.55); }
     .seg-btn {
       padding: 5px 10px;
       font-size: 12px;
@@ -262,13 +276,16 @@
         </div>
       </div>
 
-      <!-- 5 Clean Hairline Tabs -->
+      <!-- Clean Hairline Tabs + Nested Simulation Lab Links -->
       <nav class="flex items-center gap-6 overflow-x-auto no-scrollbar -mb-px" aria-label="Workspace Sections">
         <button type="button" data-tab="builder" class="tab-btn active">My 60+10</button>
         <button type="button" data-tab="guide" class="tab-btn">Deck Guide</button>
         <button type="button" data-tab="lists" class="tab-btn">2-Week Lists <span class="text-xs text-[#6b7280] ml-1 mono">19</span></button>
         <button type="button" data-tab="db" class="tab-btn">Sideboard &amp; Card DB <span class="text-xs text-[#6b7280] ml-1 mono" id="db-count-badge">108</span></button>
         <button type="button" data-tab="matchups" class="tab-btn">Matchup In/Out <span class="text-xs text-[#6b7280] ml-1 mono">11</span></button>
+        <span class="h-4 w-px bg-white/10 shrink-0" aria-hidden="true"></span>
+        <a href="./simulations/problem-matchups/" class="tab-link">Sim Lab: Red &amp; Sidious <span class="text-xs text-[#8cc63f] ml-1 mono">1,200 Bo3</span></a>
+        <a href="./simulations/gauntlet-500/" class="tab-link">Top-5 Gauntlet <span class="text-xs text-[#6b7280] ml-1 mono">500 Bo3</span></a>
       </nav>
     </div>
   </header>
